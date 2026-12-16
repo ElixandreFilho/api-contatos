@@ -6,7 +6,6 @@ const config: Config = {
   testMatch: ['<rootDir>/tests/**/*.test.ts'],
   collectCoverageFrom: ['src/**/*.ts', '!src/server.ts'],
   coverageDirectory: 'coverage',
-  clearMocks: true,
 };
 
 module.exports = config;

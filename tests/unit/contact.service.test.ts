@@ -1,5 +1,6 @@
 import { ContactService } from '../../src/modules/contacts/contact.service';
 import { NotFoundError } from '../../src/shared/errors/not-found-error';
+import { HttpStatus } from '../../src/shared/http/http-status';
 import { InMemoryContactRepository } from '../support/in-memory-contact.repository';
 
 const NON_EXISTENT_ID = 999;
@@ -52,7 +53,7 @@ describe('ContactService', () => {
 
     await expect(update).rejects.toThrow(NotFoundError);
     await expect(update).rejects.toMatchObject({
-      statusCode: 404,
+      statusCode: HttpStatus.NOT_FOUND,
       message: `Contato ${String(NON_EXISTENT_ID)} não encontrado`,
     });
   });
@@ -69,6 +70,6 @@ describe('ContactService', () => {
     const deletion = service.delete(NON_EXISTENT_ID);
 
     await expect(deletion).rejects.toThrow(NotFoundError);
-    await expect(deletion).rejects.toMatchObject({ statusCode: 404 });
+    await expect(deletion).rejects.toMatchObject({ statusCode: HttpStatus.NOT_FOUND });
   });
 });
