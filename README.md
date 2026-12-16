@@ -40,7 +40,7 @@ Projeto desenvolvido como teste técnico para a vaga de Desenvolvedor Back End J
 
 ## Como rodar
 
-**1. Clone o repositório e instale as dependências**
+**1. Clonar o repositório e instalar as dependências**
 
 ```bash
 git clone https://github.com/ElixandreFilho/api-contatos.git
@@ -48,7 +48,7 @@ cd api-contatos
 npm install
 ```
 
-**2. Crie o arquivo `.env` a partir do modelo**
+**2. Criar o arquivo `.env` a partir do modelo**
 
 ```bash
 cp .env.example .env
@@ -58,7 +58,7 @@ No PowerShell do Windows: `Copy-Item .env.example .env`.
 
 Os valores do modelo já funcionam com o MySQL do Docker. Se for usar um MySQL instalado na máquina, ajuste usuário e senha (veja [Como conectar ao MySQL](#como-conectar-ao-mysql)).
 
-**3. Suba o MySQL**
+**3. Subir o MySQL**
 
 Com Docker:
 
@@ -70,7 +70,7 @@ O `--wait` só termina quando o banco já está pronto para receber conexões. O
 
 Com um MySQL local, basta garantir que ele está rodando.
 
-**4. Crie o banco e a tabela**
+**4. Criar o banco e a tabela**
 
 ```bash
 npm run db:setup
@@ -78,7 +78,7 @@ npm run db:setup
 
 O script usa as credenciais do `.env` para criar o banco (`DB_NAME`) e a tabela `contatos`. Não é preciso ter o cliente `mysql` na linha de comando, e o script pode ser executado mais de uma vez sem problema.
 
-**5. Inicie a API**
+**5. Iniciar a API**
 
 ```bash
 npm run dev
