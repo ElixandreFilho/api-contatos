@@ -1,0 +1,17 @@
+{
+  "name": "api-contatos",
+  "version": "1.0.0",
+  "description": "API REST de contatos com Node.js, Express, TypeScript e MySQL",
+  "private": true,
+  "type": "commonjs",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3"
+  }
+}
