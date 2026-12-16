@@ -93,6 +93,8 @@ npm run build
 npm start
 ```
 
+Para parar o MySQL do Docker, use `docker compose down`. Os dados continuam guardados para a próxima vez; para apagá-los também, use `docker compose down -v`.
+
 ## Como conectar ao MySQL
 
 A conexão é configurada no arquivo `.env`:
@@ -107,6 +109,7 @@ A conexão é configurada no arquivo `.env`:
 | `DB_NAME`     | Nome do banco que será criado e usado                  | `portdata_contatos` |
 
 - **Com Docker:** o container cria o usuário `root` com a senha de `DB_PASSWORD`. Mantenha `DB_USER=root`.
+- **Mudou `DB_PASSWORD` depois de subir o banco pela primeira vez?** O MySQL do Docker só define a senha na primeira inicialização, quando cria o volume de dados. Depois disso, mudar o `.env` não altera a senha do banco, e o `npm run db:setup` responde "Acesso negado". Para aplicar a nova senha, recrie o banco com `docker compose down -v` e `docker compose up -d --wait`. Atenção: o `-v` apaga os dados.
 - **Com MySQL local:** use um usuário e senha que existam na sua instalação e que tenham permissão para criar banco de dados.
 - **Se a porta 3306 já estiver ocupada** (por exemplo, por outro MySQL), troque `DB_PORT` para outra porta, como `3307`. O Docker passa a publicar o banco nessa porta.
 
@@ -123,6 +126,8 @@ O `npm run db:setup` também mostra mensagens claras quando o MySQL não está r
 ## Endpoints
 
 URL base: `http://localhost:3000`
+
+Os exemplos abaixo usam `curl` num terminal bash (Linux, macOS ou Git Bash). No Windows, veja os comandos equivalentes em [Testando no Windows](#testando-no-windows).
 
 | Método   | Rota            | O que faz                   | Sucesso             |
 | -------- | --------------- | --------------------------- | ------------------- |
@@ -266,7 +271,27 @@ Resposta `204 No Content`, sem corpo. Se o contato não existir, a resposta é `
 
 O enunciado pede uma mensagem de sucesso junto com o status `204`, mas pela especificação HTTP uma resposta `204` não tem corpo. O próprio status já indica que a exclusão deu certo. Veja a explicação em [Decisões técnicas](#decisões-técnicas).
 
-> **Testando no Windows:** o `curl` do Git Bash e do CMD pode enviar acentos numa codificação diferente de UTF-8, e então um nome como "José" é recusado. Nesse caso, salve o corpo num arquivo UTF-8 e envie com `--data-binary @arquivo.json`, ou use o PowerShell, o Postman ou o Insomnia.
+### Testando no Windows
+
+No PowerShell, `curl` não é o mesmo programa do Linux. Use os comandos nativos:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/contatos `
+  -ContentType 'application/json; charset=utf-8' `
+  -Body '{"nome": "José Ricardo Almeida", "telefone": "(85) 99999-8888"}'
+
+Invoke-RestMethod -Uri http://localhost:3000/contatos
+
+Invoke-RestMethod -Method Patch -Uri http://localhost:3000/contatos/1 `
+  -ContentType 'application/json; charset=utf-8' `
+  -Body '{"telefone": "(85) 3234-5678"}'
+
+Invoke-WebRequest -Method Delete -Uri http://localhost:3000/contatos/1 -UseBasicParsing
+```
+
+- O `charset=utf-8` é necessário: sem ele, o PowerShell envia os acentos noutra codificação, e um nome como "José" é recusado.
+- No Git Bash, o `curl` tem o mesmo problema com acentos digitados direto no comando. Nesse caso, salve o corpo num arquivo UTF-8 e envie com `--data-binary @arquivo.json`.
+- Também é possível testar com o Postman ou o Insomnia.
 
 ## Regras de validação
 
@@ -347,6 +372,8 @@ O relatório de cobertura lista todos os arquivos de `src/`, inclusive os que de
 
 ```text
 .
+├── docker-compose.yml              # MySQL 8 para rodar localmente
+├── .env.example                    # modelo das variáveis de ambiente
 ├── sql/schema.sql                  # SQL de criação do banco e da tabela
 ├── scripts/setup-database.ts       # script do npm run db:setup
 ├── src/
