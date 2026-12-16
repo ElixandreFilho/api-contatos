@@ -14,6 +14,13 @@ interface ErrorResponse {
   details: ErrorDetail[];
 }
 
+interface ErrorResponseBody {
+  error: {
+    message: string;
+    details?: ErrorDetail[];
+  };
+}
+
 const VALIDATION_ERROR_MESSAGE = 'Dados inválidos';
 const MALFORMED_JSON_MESSAGE = 'JSON malformado no corpo da requisição';
 const INVALID_REQUEST_MESSAGE = 'Requisição inválida';
@@ -85,7 +92,7 @@ const internalErrorResponse: ErrorResponse = {
   details: [],
 };
 
-function toResponseBody({ message, details }: ErrorResponse): object {
+function toResponseBody({ message, details }: ErrorResponse): ErrorResponseBody {
   return { error: details.length > 0 ? { message, details } : { message } };
 }
 
