@@ -1,10 +1,11 @@
-import mysql from 'mysql2/promise';
+import { createPool } from 'mysql2';
 import type { ConnectionOptions, Pool } from 'mysql2/promise';
 
 import { env } from '../config/env';
 
 const POOL_CONNECTION_LIMIT = 10;
 const UTC_TIMEZONE = 'Z';
+const SET_SESSION_TIME_ZONE_TO_UTC = "SET time_zone = '+00:00'";
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
 
 function isLocalHost(host: string): boolean {
@@ -21,10 +22,16 @@ export const serverConnectionOptions: ConnectionOptions = {
 };
 
 export function createDatabasePool(): Pool {
-  return mysql.createPool({
+  const pool = createPool({
     ...serverConnectionOptions,
     database: env.DB_NAME,
     waitForConnections: true,
     connectionLimit: POOL_CONNECTION_LIMIT,
   });
+
+  pool.on('connection', (connection) => {
+    connection.query(SET_SESSION_TIME_ZONE_TO_UTC);
+  });
+
+  return pool.promise();
 }
