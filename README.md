@@ -399,7 +399,7 @@ Como o código não tem comentários (requisito do teste), as decisões que prec
 
 ### Sobre a arquitetura e as ferramentas
 
-- **TypeScript.** É a linguagem usada pela empresa. A tipagem estrita pega erros em tempo de compilação, e os tipos de entrada vêm direto dos schemas zod, então validação e tipos nunca ficam diferentes. A versão está fixada em 6.0 porque é a mais recente compatível com o `typescript-eslint` e o `ts-jest`.
+- **TypeScript.** O enunciado pede Node.js; optei por TypeScript em modo `strict` porque a tipagem pega erros em tempo de compilação, e os tipos de entrada vêm direto dos schemas zod, então validação e tipos nunca ficam diferentes. A versão está fixada em 6.0 porque é a mais recente compatível com o `typescript-eslint` e o `ts-jest`.
 - **Sem ORM.** Com uma tabela e cinco operações, SQL explícito com `mysql2` é mais simples, mais transparente e mostra o domínio do banco. Todas as queries são parametrizadas (`?`). O nome do banco, que não pode ser parâmetro, é validado no `.env` (só letras, números e `_`) e escapado como identificador.
 - **Injeção de dependência para testes.** O `createApp({ contactRepository })` recebe o repositório pronto. Em produção, o `server.ts` passa o repositório MySQL; nos testes, entra um repositório em memória com a mesma interface. Por isso os testes não precisam de banco. Da mesma forma, a função de log de erros é injetada, o que mantém o `console` restrito ao `server.ts`.
 - **Variáveis de ambiente validadas na inicialização.** Uma configuração errada falha logo, com mensagem clara, em vez de causar um erro confuso na primeira requisição.
