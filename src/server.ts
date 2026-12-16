@@ -1,7 +1,11 @@
 import type { Server } from 'node:http';
 
+import type { Pool } from 'mysql2/promise';
+
 import { createApp } from './app';
 import { env } from './config/env';
+import { createDatabasePool } from './database/connection';
+import { MySqlContactRepository } from './modules/contacts/mysql-contact.repository';
 
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 const FAILURE_EXIT_CODE = 1;
@@ -30,13 +34,14 @@ function forceExitAfterTimeout(): void {
   }, SHUTDOWN_TIMEOUT_MS).unref();
 }
 
-async function shutdown(server: Server, signal: string): Promise<void> {
+async function shutdown(server: Server, pool: Pool, signal: string): Promise<void> {
   console.log(`${signal} recebido. Encerrando o servidor...`);
   forceExitAfterTimeout();
 
   try {
     await closeServer(server);
-    console.log('Servidor encerrado.');
+    await pool.end();
+    console.log('Servidor e conexões com o banco encerrados.');
   } catch (error) {
     logError(error);
     process.exitCode = FAILURE_EXIT_CODE;
@@ -44,7 +49,8 @@ async function shutdown(server: Server, signal: string): Promise<void> {
 }
 
 function start(): void {
-  const app = createApp({ logError });
+  const pool = createDatabasePool();
+  const app = createApp({ contactRepository: new MySqlContactRepository(pool), logError });
 
   const server = app.listen(env.PORT, (error) => {
     if (error) {
@@ -58,7 +64,7 @@ function start(): void {
   });
 
   for (const signal of SHUTDOWN_SIGNALS) {
-    process.once(signal, () => void shutdown(server, signal));
+    process.once(signal, () => void shutdown(server, pool, signal));
   }
 }
 
