@@ -22,10 +22,12 @@
   "scripts": {
     "lint": "eslint .",
     "format": "prettier --write .",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json",
+    "db:setup": "tsx scripts/setup-database.ts"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
+    "mysql2": "^3.27.0",
     "zod": "^4.6.7"
   }
 }
