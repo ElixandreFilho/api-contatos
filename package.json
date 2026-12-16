@@ -12,10 +12,14 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
     "@types/node": "^22.20.8",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
+    "jest": "^30.5.2",
     "prettier": "^3.10.3",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0"
@@ -26,7 +30,9 @@
     "build": "tsc -p tsconfig.build.json",
     "db:setup": "tsx scripts/setup-database.ts",
     "dev": "tsx watch src/server.ts",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
