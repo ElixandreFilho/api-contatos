@@ -29,4 +29,12 @@ export class ContactController {
     const contact = await this.contactService.update(res.locals.params.id, res.locals.body);
     res.status(HttpStatus.OK).json(contact);
   };
+
+  delete = async (
+    _req: Request,
+    res: Response<never, ValidatedLocals<unknown, ContactIdParams>>,
+  ): Promise<void> => {
+    await this.contactService.delete(res.locals.params.id);
+    res.status(HttpStatus.NO_CONTENT).end();
+  };
 }

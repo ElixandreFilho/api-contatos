@@ -14,6 +14,11 @@ export function createContactRoutes(contactController: ContactController): Route
     validateRequest({ params: contactIdParamsSchema, body: updateContactSchema }),
     contactController.update,
   );
+  router.delete(
+    '/:id',
+    validateRequest({ params: contactIdParamsSchema }),
+    contactController.delete,
+  );
 
   return router;
 }

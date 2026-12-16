@@ -25,4 +25,11 @@ export class ContactService {
 
     return contact;
   }
+
+  async delete(id: number): Promise<void> {
+    const deleted = await this.contactRepository.delete(id);
+    if (!deleted) {
+      throw contactNotFound(id);
+    }
+  }
 }
