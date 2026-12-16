@@ -2,7 +2,7 @@ import type { Request, Response } from 'express';
 
 import { HttpStatus } from '../../shared/http/http-status';
 import type { ValidatedLocals } from '../../shared/middlewares/validate-request';
-import type { CreateContactInput } from './contact.schemas';
+import type { ContactIdParams, CreateContactInput, UpdateContactInput } from './contact.schemas';
 import type { ContactService } from './contact.service';
 import type { Contact } from './contact.types';
 
@@ -20,5 +20,13 @@ export class ContactController {
   list = async (_req: Request, res: Response<Contact[]>): Promise<void> => {
     const contacts = await this.contactService.list();
     res.status(HttpStatus.OK).json(contacts);
+  };
+
+  update = async (
+    _req: Request,
+    res: Response<Contact, ValidatedLocals<UpdateContactInput, ContactIdParams>>,
+  ): Promise<void> => {
+    const contact = await this.contactService.update(res.locals.params.id, res.locals.body);
+    res.status(HttpStatus.OK).json(contact);
   };
 }
