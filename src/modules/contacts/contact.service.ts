@@ -7,4 +7,8 @@ export class ContactService {
   create(data: CreateContactData): Promise<Contact> {
     return this.contactRepository.create(data);
   }
+
+  list(): Promise<Contact[]> {
+    return this.contactRepository.findAll();
+  }
 }

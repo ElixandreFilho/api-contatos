@@ -16,4 +16,9 @@ export class ContactController {
     const contact = await this.contactService.create(res.locals.body);
     res.status(HttpStatus.CREATED).json(contact);
   };
+
+  list = async (_req: Request, res: Response<Contact[]>): Promise<void> => {
+    const contacts = await this.contactService.list();
+    res.status(HttpStatus.OK).json(contacts);
+  };
 }

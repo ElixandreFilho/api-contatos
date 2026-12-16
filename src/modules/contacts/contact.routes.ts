@@ -8,6 +8,7 @@ export function createContactRoutes(contactController: ContactController): Route
   const router = Router();
 
   router.post('/', validateRequest({ body: createContactSchema }), contactController.create);
+  router.get('/', contactController.list);
 
   return router;
 }
