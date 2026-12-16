@@ -264,6 +264,8 @@ curl -i -X DELETE http://localhost:3000/contatos/1
 
 Resposta `204 No Content`, sem corpo. Se o contato não existir, a resposta é `404`, no mesmo formato do `PATCH`.
 
+O enunciado pede uma mensagem de sucesso junto com o status `204`, mas pela especificação HTTP uma resposta `204` não tem corpo. O próprio status já indica que a exclusão deu certo. Veja a explicação em [Decisões técnicas](#decisões-técnicas).
+
 > **Testando no Windows:** o `curl` do Git Bash e do CMD pode enviar acentos numa codificação diferente de UTF-8, e então um nome como "José" é recusado. Nesse caso, salve o corpo num arquivo UTF-8 e envie com `--data-binary @arquivo.json`, ou use o PowerShell, o Postman ou o Insomnia.
 
 ## Regras de validação
