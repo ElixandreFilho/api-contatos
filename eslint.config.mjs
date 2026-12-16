@@ -24,7 +24,7 @@ const noCommentsRule = {
 const cleanCodePlugin = { rules: { 'no-comments': noCommentsRule } };
 
 export default defineConfig(
-  globalIgnores(['dist/', 'coverage/', 'node_modules/']),
+  globalIgnores(['dist/', 'coverage/', 'node_modules/', '.github/modernize/']),
   eslint.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,
