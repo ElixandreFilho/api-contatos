@@ -6,7 +6,7 @@
   "type": "commonjs",
   "main": "dist/server.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19"
   },
   "license": "MIT",
   "devDependencies": {
@@ -21,6 +21,11 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
   }
 }
