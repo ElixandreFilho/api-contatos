@@ -1,5 +1,6 @@
 import type { ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
+import type { core } from 'zod';
 
 import { AppError } from '../errors/app-error';
 import type { ErrorDetail } from '../errors/app-error';
@@ -28,14 +29,19 @@ function toFieldName(path: PropertyKey[]): string {
   return path.length > 0 ? path.map(String).join('.') : ROOT_FIELD;
 }
 
+function toErrorDetails(issue: core.$ZodIssue): ErrorDetail[] {
+  if (issue.code === 'unrecognized_keys') {
+    return issue.keys.map((key) => ({ field: key, message: issue.message }));
+  }
+
+  return [{ field: toFieldName(issue.path), message: issue.message }];
+}
+
 function fromZodError(error: ZodError): ErrorResponse {
   return {
     statusCode: HttpStatus.BAD_REQUEST,
     message: VALIDATION_ERROR_MESSAGE,
-    details: error.issues.map((issue) => ({
-      field: toFieldName(issue.path),
-      message: issue.message,
-    })),
+    details: error.issues.flatMap(toErrorDetails),
   };
 }
 
